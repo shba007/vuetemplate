@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.0.10
+
+[compare changes](https://github.com/shba007/vuetemplate/compare/v0.0.9...v0.0.10)
+
+### 🤖 CI
+
+- **deploy:** Remove Intel macOS desktop build target ([e373949](https://github.com/shba007/vuetemplate/commit/e373949))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v0.0.9
 
 [compare changes](https://github.com/shba007/vuetemplate/compare/v0.0.8...v0.0.9)
