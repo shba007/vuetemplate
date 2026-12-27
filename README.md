@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <img src="https://raw.githubusercontent.com/shba007/vuetemplate/main/src-tauri/icons/icon.png" alt="VueTemplate Logo" width="80" height="80" />
+    <img src="./public/logo.svg" alt="VueTemplate Logo" width="80" height="80" />
   </picture>
 </p>
 
@@ -30,6 +30,10 @@
 ---
 
 VueTemplate is an opinionated, high-performance starter template engineered for building cross-platform applications across Web, Desktop (Windows, macOS, Linux), and Mobile (Android). Powered by Vue 3, Tauri v2, Vite-Plus, VueUse, and Tailwind CSS v4, it provides unified development workflows with zero-config linting, automated native release builds, and integrated desktop auto-updates.
+
+<p align="center">
+  <img src="./public/preview/demo.gif" alt="VueTemplate Demo" width="800" />
+</p>
 
 ### Features
 
@@ -98,31 +102,6 @@ When creating a new project from this template, update the following configurati
 
 > [!NOTE]
 > Tailwind CSS v4 does not use a `tailwind.config.ts` file. Configure custom theme variables directly in [`src/style.css`](file:///d:/Projects/Public/vuetemplate/code/src/style.css) using CSS `@theme` blocks.
-
----
-
-## NPM Scripts
-
-All development and lifecycle tasks are orchestrated through `bun run <script>`:
-
-| Script               | Command                                                                                        | Purpose                                                      |
-| :------------------- | :--------------------------------------------------------------------------------------------- | :----------------------------------------------------------- |
-| `dev`                | `vp dev`                                                                                       | Start the local Vite-Plus development server with HMR        |
-| `build`              | `vp build`                                                                                     | Build production frontend static assets to `dist/`           |
-| `preview`            | `vp preview`                                                                                   | Preview production build locally                             |
-| `lint`               | `vp lint . --fix`                                                                              | Lint codebase with Oxlint rules and auto-apply fixes         |
-| `format`             | `vp fmt src/`                                                                                  | Format source code using Oxfmt                               |
-| `test:unit`          | `vp test`                                                                                      | Run unit tests using Vitest                                  |
-| `detect`             | `gitleaks git --verbose`                                                                       | Scan commit history for sensitive credentials and tokens     |
-| `clean`              | `(cd src-tauri && cargo clean)`                                                                | Remove compiled Rust artifacts in `src-tauri/target/`        |
-| `tauri`              | `tauri`                                                                                        | Invoke Tauri CLI directly                                    |
-| `tauri:dev`          | `tauri dev`                                                                                    | Launch Tauri desktop app in dev mode using `.env.native`     |
-| `tauri:build`        | `tauri build`                                                                                  | Build production desktop packages and updater bundles        |
-| `tauri:dev:mobile`   | `tauri android dev`                                                                            | Launch Tauri on connected Android device / emulator          |
-| `tauri:build:mobile` | `tauri android build`                                                                          | Build release Android APK and AAB bundles                    |
-| `docker:build`       | `docker build --build-arg VERSION=dev --build-arg BUILD_TIME=now -t vuetemplate:dev .`         | Build production multi-stage Docker container                |
-| `docker:start`       | `docker run --detach --name vuetemplate-dev --env-file .env.prod -p 2000:8080 vuetemplate:dev` | Run Docker container exposing port `2000` (mapped to `8080`) |
-| `prepare`            | `husky`                                                                                        | Install and configure Husky git hooks                        |
 
 ---
 
