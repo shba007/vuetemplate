@@ -1,0 +1,20 @@
+name: 'vuetemplate-dev'
+services:
+  app:
+    build:
+      context: .
+      args:
+        SITE_URL: ${VUE_PUBLIC_SITE_URL}
+        VITE_GA_MEASUREMENT_ID: ${VITE_GA_MEASUREMENT_ID}
+    restart: on-failure:3
+    environment:
+      VUE_PUBLIC_SITE_URL: ${VUE_PUBLIC_SITE_URL}
+      VITE_GA_MEASUREMENT_ID: ${VITE_GA_MEASUREMENT_ID}
+    ports:
+      - 8080:8080
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

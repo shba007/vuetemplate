@@ -350,19 +350,39 @@ The GitHub Actions workflows (`integrate.yml`, `release.yml`, `deploy.yml`) util
 
 ## Docker Deployment
 
-The repository includes a production-grade multi-stage container setup:
+Copy [`.env.example`](file:///d:/Projects/Public/vuetemplate/code/.env.example) to `.env` and populate the required values (`VUE_PUBLIC_SITE_URL`, `VITE_GA_MEASUREMENT_ID`).
+
+### Local Build & Test (`docker-compose.yml`)
 
 ```bash
-# Build the Docker image
-bun run docker:build
+# Validate Compose configuration
+docker compose --env-file .env.example config --quiet
 
-# Run the container (maps host port 2000 -> container port 8080)
-bun run docker:start
+# Build and start locally (http://localhost:8080)
+docker compose up -d --build
+
+# Verify the service reaches (healthy)
+docker compose ps
+curl http://localhost:8080/health
 ```
 
-- **Builder Stage**: `oven/bun:1-alpine` runs `bun install --frozen-lockfile` and `bun run build`.
-- **Runner Stage**: `nginx:alpine` serves static files from `/usr/share/nginx/html`.
-- **Nginx Config**: Configured in [`nginx.conf`](file:///d:/Projects/Public/vuetemplate/code/nginx.conf) to listen on port `8080`, with gzip compression enabled and client-side SPA routing (`try_files $uri $uri/index.html =404;`).
+### Cloud / Production — Docker Swarm (`docker-compose.prod.yml`)
+
+Swarm ignores `.env`, so export variables into your shell before deploying:
+
+```bash
+# Validate Swarm stack configuration
+docker compose --env-file .env.example -f docker-compose.prod.yml config --quiet
+
+# Deploy stack
+set -a && source .env && set +a
+docker stack deploy -c docker-compose.prod.yml vuetemplate
+```
+
+- **Builder Stage**: `oven/bun:1-alpine` accepts `SITE_URL` and `VITE_GA_MEASUREMENT_ID` build args, runs `bun install --frozen-lockfile`, and runs `bun run build`.
+- **Runner Stage**: `nginx:alpine` runs as non-root (`USER nginx`) and serves static files from `/usr/share/nginx/html` with `--chown=nginx:nginx`.
+- **Nginx Config**: Configured in [`nginx.conf`](file:///d:/Projects/Public/vuetemplate/code/nginx.conf) to listen on port `8080`, write PID/temp files to `/tmp`, expose `GET /health` for Docker healthchecks, enable gzip compression, and serve client-side SPA routing (`try_files $uri $uri/index.html =404;`).
+- **Environment Mapping**: Both Compose files map variables explicitly under `environment:` via `${VAR}` with no `env_file:` or `:-` fallback defaults.
 
 ---
 
