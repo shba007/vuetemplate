@@ -23,8 +23,10 @@ export function useGoogleAnalytics(options: UseGoogleAnalyticsOptions = {}) {
     window.dataLayer = window.dataLayer || []
     window.gtag =
       window.gtag ||
-      function (...args: unknown[]) {
-        window.dataLayer?.push(args)
+      function () {
+        // gtag.js ignores plain arrays; it only processes the Arguments object.
+        // oxlint-disable-next-line prefer-rest-params
+        window.dataLayer?.push(arguments)
       }
 
     window.gtag('js', new Date())

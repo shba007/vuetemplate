@@ -6,7 +6,9 @@ import { useAppNotification } from './composables/useAppNotification'
 import { useGoogleAnalytics } from './composables/useGoogleAnalytics'
 import { useCounterStore } from './stores/counter'
 
-const { version } = useAppUpdater({ checkOnStartup: true, autoInstall: false })
+const appVersion = __APP_VERSION__
+
+useAppUpdater({ checkOnStartup: true, autoInstall: false })
 const { isDark, toggleDark } = useDarkMode()
 const { isSupported: isNotificationSupported, sendNotification } = useAppNotification()
 const counter = useCounterStore()
@@ -81,8 +83,8 @@ const currentTab = computed(
   () => codeTabs.find((tab) => tab.id === activeTab.value) ?? codeTabs[0]!,
 )
 
-onMounted(async () => {
-  console.log('App Version', version.value)
+onMounted(() => {
+  console.log('App Version', appVersion)
 })
 
 const handleNotify = () => {
@@ -127,7 +129,7 @@ const copyText = async (value: string, target: 'cli' | 'code') => {
           <span
             class="hidden sm:inline-flex items-center px-1.5 py-0.5 font-mono text-[11px] font-semibold border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 rounded-sm"
           >
-            v{{ version ?? '0.0.8' }}
+            v{{ appVersion }}
           </span>
         </a>
 

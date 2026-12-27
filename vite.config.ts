@@ -5,14 +5,19 @@ import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import packageJson from './package.json' with { type: 'json' }
 
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(packageJson.version),
+  },
   staged: {
     '*': 'vp check --fix',
   },
   fmt: {
     semi: false,
     singleQuote: true,
+    ignorePatterns: ['rules/**'],
   },
   lint: {
     plugins: ['typescript', 'unicorn', 'oxc', 'vue', 'vitest'],

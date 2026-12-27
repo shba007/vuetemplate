@@ -19,12 +19,12 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Vue-3.5-4FC08D?style=flat-square&logo=vue.js&logoColor=white" alt="Vue 3.5" />
-  <img src="https://img.shields.io/badge/Tauri-v2.12-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri v2" />
-  <img src="https://img.shields.io/badge/Vite--Plus-1.1-646CFF?style=flat-square" alt="Vite-Plus 1.1" />
+  <img src="https://img.shields.io/badge/Tauri-v2.13-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri v2" />
+  <img src="https://img.shields.io/badge/Vite--Plus-1.12-646CFF?style=flat-square" alt="Vite-Plus 1.12" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
-  <img src="https://img.shields.io/badge/VueUse-15.0-41B883?style=flat-square" alt="VueUse 15.0" />
+  <img src="https://img.shields.io/badge/VueUse-15.1-41B883?style=flat-square" alt="VueUse 15.1" />
   <img src="https://img.shields.io/badge/PWA-Ready-FFA000?style=flat-square&logo=pwa&logoColor=white" alt="PWA Ready" />
-  <img src="https://img.shields.io/badge/Bun-1.4+-fbf0df?style=flat-square&logo=bun&logoColor=black" alt="Bun 1.4+" />
+  <img src="https://img.shields.io/badge/Bun-1.5+-fbf0df?style=flat-square&logo=bun&logoColor=black" alt="Bun 1.5+" />
 </p>
 
 ---
@@ -37,14 +37,14 @@ VueTemplate is an opinionated, high-performance starter template engineered for 
 
 ### Features
 
-- 🖥️ **Cross-Platform Native Runtime**: Built on Tauri v2 and Rust (edition 2024), compiling desktop binaries (macOS Intel & Apple Silicon, Linux, Windows) and Android mobile packages (APK and AAB).
+- 🖥️ **Cross-Platform Native Runtime**: Built on Tauri v2 and Rust (edition 2024), compiling desktop binaries (macOS Apple Silicon, Linux, Windows) and Android mobile packages (APK and AAB).
 - ⚡ **Next-Gen Tooling with Vite-Plus**: Powered by `@voidzero-dev/vite-plus-core` and the `vp` CLI for lightning-fast bundling, built-in Oxlint linting, Oxfmt code formatting, and Vitest test execution.
 - 📱 **Progressive Web App (PWA)**: Built on [`vite-plugin-pwa`](https://vite-pwa-org.netlify.app/) with automated service worker generation, offline precaching, and installable web manifest with maskable icons.
 - 🌙 **Tailwind CSS v4 Dark Mode**: Class-based theme toggling via `@vueuse/core` (`useDark` / `useToggle`) synchronized seamlessly with Tailwind CSS v4's `@custom-variant dark`.
 - 🔔 **Native & Web Notifications**: Reactive notification dispatching via `@vueuse/core`'s [`useWebNotification`](https://vueuse.org/core/useWebNotification/#usewebnotification).
 - 📈 **Dynamic Google Analytics**: Dynamic script injection and custom event tracking powered by `@vueuse/core`'s [`useScriptTag`](https://vueuse.org/core/useScriptTag/#usescripttag).
 - 🔄 **Built-In Desktop Auto-Updater**: Native update delivery via `@tauri-apps/plugin-updater` with a reactive Vue composable (`useAppUpdater`), GitHub Releases distribution, and minisign cryptographic signatures.
-- 🐳 **Containerized Deployment**: Multi-stage `Dockerfile` with Bun builder and Alpine Nginx web server configured with gzip compression, SPA fallback, and dedicated 404 handler.
+- 🐳 **Containerized Deployment**: Multi-stage `Dockerfile` with Bun builder and Alpine Nginx web server configured with gzip compression, SPA fallback, and a 404 page for missing files.
 - 🤖 **Automated CI/CD Workflows**: GitHub Actions pipelines for continuous integration, automated PR changelogs via `changelogen`, Docker image publishing to GitHub Container Registry (GHCR) with provenance attestations, and signed multi-platform releases.
 
 ---
@@ -98,10 +98,10 @@ When creating a new project from this template, update the following configurati
 | `src-tauri/tauri.conf.json`                  | `productName`, `identifier`, `app.windows[0].title`    | App bundle name, bundle ID, window title                  |
 | `src-tauri/tauri.conf.json`                  | `plugins.updater.endpoints`, `plugins.updater.pubkey`  | Update server URL and minisign public verification key    |
 | `src-tauri/gen/android/app/build.gradle.kts` | `namespace`, `applicationId`                           | Android package namespace and application ID              |
-| `.github/workflows/deploy.yml`               | `asset_name` (lines 296, 304)                          | Release asset naming for Android APK and AAB files        |
+| `.github/workflows/deploy.yml`               | `asset_name` (lines 222, 230)                          | Release asset naming for Android APK and AAB files        |
 
 > [!NOTE]
-> Tailwind CSS v4 does not use a `tailwind.config.ts` file. Configure custom theme variables directly in [`src/style.css`](file:///d:/Projects/Public/vuetemplate/code/src/style.css) using CSS `@theme` blocks.
+> Tailwind CSS v4 does not use a `tailwind.config.ts` file. Configure custom theme variables directly in [`src/style.css`](./src/style.css) using CSS `@theme` blocks.
 
 ---
 
@@ -109,7 +109,7 @@ When creating a new project from this template, update the following configurati
 
 ### 1. `useDarkMode` Composable
 
-Located at [`src/composables/useDarkMode.ts`](file:///d:/Projects/Public/vuetemplate/code/src/composables/useDarkMode.ts), this composable uses VueUse's `useDark` and `useToggle` to synchronize user theme preference with Tailwind CSS v4.
+Located at [`src/composables/useDarkMode.ts`](./src/composables/useDarkMode.ts), this composable uses VueUse's `useDark` and `useToggle` to synchronize user theme preference with Tailwind CSS v4.
 
 ```vue
 <script setup lang="ts">
@@ -120,18 +120,18 @@ const { isDark, toggleDark } = useDarkMode()
 
 <template>
   <button @click="toggleDark()">
-    {{ isDark ? '🌙 Dark' : '☀️ Light' }}
+    {{ isDark ? 'Dark' : 'Light' }}
   </button>
 </template>
 ```
 
-- **CSS Configuration**: [`src/style.css`](file:///d:/Projects/Public/vuetemplate/code/src/style.css) defines `@custom-variant dark (&:where(.dark, .dark *));`, allowing classes like `dark:bg-slate-900` to respond instantly when `.dark` is added to `<html>`.
+- **CSS Configuration**: [`src/style.css`](./src/style.css) defines `@custom-variant dark (&:where(.dark, .dark *));`, allowing classes like `dark:bg-slate-900` to respond instantly when `.dark` is added to `<html>`.
 
 ---
 
 ### 2. `useAppNotification` Composable
 
-Located at [`src/composables/useAppNotification.ts`](file:///d:/Projects/Public/vuetemplate/code/src/composables/useAppNotification.ts), this composable uses VueUse's [`useWebNotification`](https://vueuse.org/core/useWebNotification/#usewebnotification) to handle permissions and trigger system notifications.
+Located at [`src/composables/useAppNotification.ts`](./src/composables/useAppNotification.ts), this composable uses VueUse's [`useWebNotification`](https://vueuse.org/core/useWebNotification/#usewebnotification) to handle permissions and trigger system notifications.
 
 ```vue
 <script setup lang="ts">
@@ -165,7 +165,7 @@ const triggerNotice = () => {
 
 ### 3. `useGoogleAnalytics` Composable
 
-Located at [`src/composables/useGoogleAnalytics.ts`](file:///d:/Projects/Public/vuetemplate/code/src/composables/useGoogleAnalytics.ts), this composable uses VueUse's [`useScriptTag`](https://vueuse.org/core/useScriptTag/#usescripttag) to inject Google Analytics (`gtag.js`) asynchronously.
+Located at [`src/composables/useGoogleAnalytics.ts`](./src/composables/useGoogleAnalytics.ts), this composable uses VueUse's [`useScriptTag`](https://vueuse.org/core/useScriptTag/#usescripttag) to inject Google Analytics (`gtag.js`) asynchronously.
 
 ```vue
 <script setup lang="ts">
@@ -193,7 +193,7 @@ const onClick = () => {
 
 ### 4. `useAppUpdater` Composable
 
-Located at [`src/composables/useAppUpdater.ts`](file:///d:/Projects/Public/vuetemplate/code/src/composables/useAppUpdater.ts), this composable wraps `@tauri-apps/plugin-updater` and `@tauri-apps/plugin-process` to provide reactive desktop update management.
+Located at [`src/composables/useAppUpdater.ts`](./src/composables/useAppUpdater.ts), this composable wraps `@tauri-apps/plugin-updater` and `@tauri-apps/plugin-process` to provide reactive desktop update management.
 
 ```vue
 <script setup lang="ts">
@@ -262,7 +262,7 @@ Tauri requires cryptographic signing to ensure updater artifacts have not been t
    ```bash
    bun x tauri signer generate -w ./src-tauri/app-sign.key
    ```
-2. **Configure Public Key in [`src-tauri/tauri.conf.json`](file:///d:/Projects/Public/vuetemplate/code/src-tauri/tauri.conf.json):**
+2. **Configure Public Key in [`src-tauri/tauri.conf.json`](./src-tauri/tauri.conf.json):**
    ```json
    {
      "bundle": {
@@ -282,7 +282,7 @@ Tauri requires cryptographic signing to ensure updater artifacts have not been t
 
 ### 2. Android Keystore Signing
 
-Android release builds require a Java Keystore for APK and AAB signing. The signing logic is preconfigured in [`src-tauri/gen/android/app/build.gradle.kts`](file:///d:/Projects/Public/vuetemplate/code/src-tauri/gen/android/app/build.gradle.kts).
+Android release builds require a Java Keystore for APK and AAB signing. The signing logic is preconfigured in [`src-tauri/gen/android/app/build.gradle.kts`](./src-tauri/gen/android/app/build.gradle.kts).
 
 1. **Generate Keystore:**
    ```bash
@@ -324,12 +324,13 @@ The GitHub Actions workflows (`integrate.yml`, `release.yml`, `deploy.yml`) util
 | **Secret**   | `ANDROID_KEY_PASSWORD`               | `deploy.yml`     | Android signing key password                                                    |
 | **Variable** | `USERNAME`                           | `deploy.yml`     | GitHub username or organization for GHCR Docker image login                     |
 | **Variable** | `SITE_URL`                           | `deploy.yml`     | Public base URL injected into Docker build args and native platform env         |
+| **Variable** | `VITE_GA_MEASUREMENT_ID`             | `deploy.yml`     | Google Analytics Measurement ID built into the web image; empty disables it     |
 
 ---
 
 ## Docker Deployment
 
-Copy [`.env.example`](file:///d:/Projects/Public/vuetemplate/code/.env.example) to `.env` and populate the required values (`VUE_PUBLIC_SITE_URL`, `VITE_GA_MEASUREMENT_ID`).
+Copy [`.env.example`](./.env.example) to `.env` and populate the required values (`VUE_PUBLIC_SITE_URL`, `VITE_GA_MEASUREMENT_ID`).
 
 ### Local Build & Test (`docker-compose.yml`)
 
@@ -360,7 +361,7 @@ docker stack deploy -c docker-compose.prod.yml vuetemplate
 
 - **Builder Stage**: `oven/bun:1-alpine` accepts `SITE_URL` and `VITE_GA_MEASUREMENT_ID` build args, runs `bun install --frozen-lockfile`, and runs `bun run build`.
 - **Runner Stage**: `nginx:alpine` runs as non-root (`USER nginx`) and serves static files from `/usr/share/nginx/html` with `--chown=nginx:nginx`.
-- **Nginx Config**: Configured in [`nginx.conf`](file:///d:/Projects/Public/vuetemplate/code/nginx.conf) to listen on port `8080`, write PID/temp files to `/tmp`, expose `GET /health` for Docker healthchecks, enable gzip compression, and serve client-side SPA routing (`try_files $uri $uri/index.html =404;`).
+- **Nginx Config**: Configured in [`nginx.conf`](./nginx.conf) to listen on port `8080`, write PID/temp files to `/tmp`, expose `GET /health` for Docker healthchecks, enable gzip compression, serve `index.html` for page paths so Vue Router handles direct links, and return `404.html` for missing files such as scripts and images.
 - **Environment Mapping**: Both Compose files map variables explicitly under `environment:` via `${VAR}` with no `env_file:` or `:-` fallback defaults.
 
 ---
@@ -370,7 +371,7 @@ docker stack deploy -c docker-compose.prod.yml vuetemplate
 
 ### System Requirements
 
-- **Package Manager / Runtime**: [Bun](https://bun.sh/) `^1.2.9` (lockfile version `1.4.3`) or [Node.js](https://nodejs.org/) (`^22.18.0 || ^24.11.0 || >=26.0.0`).
+- **Package Manager / Runtime**: [Bun](https://bun.sh/) `^1.2.9` (CI and `packageManager` use `1.5.0`) or [Node.js](https://nodejs.org/) (`^22.18.0 || ^24.11.0 || >=26.0.0`).
 - **Rust Toolchain**: `rustc` / `cargo` `1.98.1+` with `edition = "2024"`.
 - **Android SDK & NDK** (for mobile builds): Android SDK Platform 36, NDK `29.0.13846066`, Java 17.
 - **Security Scanner** (optional): [Betterleaks](https://github.com/betterleaks/betterleaks) for local secret detection.
@@ -384,7 +385,7 @@ The repository uses [Husky](https://typicode.github.io/husky/) with automated pr
 
 ### Code Style & Formatting
 
-Linter and formatter configurations are managed via Vite-Plus in [`vite.config.ts`](file:///d:/Projects/Public/vuetemplate/code/vite.config.ts):
+Linter and formatter configurations are managed via Vite-Plus in [`vite.config.ts`](./vite.config.ts):
 
 - Single quotes (`singleQuote: true`)
 - No semicolons (`semi: false`)
