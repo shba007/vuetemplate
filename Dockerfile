@@ -20,13 +20,10 @@ FROM nginx:alpine AS runner
 ARG VERSION
 ARG BUILD_TIME
 
-# Custom Nginx configuration (must be configured to listen on port 8080)
 COPY ./nginx.conf /etc/nginx/nginx.conf
 
-# Copy built static assets from the builder stage
 COPY --from=builder --chown=nginx:nginx /app/dist /usr/share/nginx/html
 
-# Ensure Nginx runtime directories are writable by the non-root user
 RUN chown -R nginx:nginx /var/cache/nginx /var/log/nginx
 
 ENV NODE_ENV=production

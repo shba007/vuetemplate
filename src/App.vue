@@ -107,9 +107,7 @@ const copyText = async (value: string, target: 'cli' | 'code') => {
         copiedCode.value = false
       }, 1800)
     }
-  } catch {
-    // Clipboard unavailable in restricted contexts
-  }
+  } catch {}
 }
 </script>
 
@@ -117,7 +115,6 @@ const copyText = async (value: string, target: 'cli' | 'code') => {
   <div
     class="flex min-h-screen flex-col bg-white text-black dark:bg-black dark:text-white transition-colors"
   >
-    <!-- Sticky frosted header -->
     <header
       class="sticky top-0 z-50 h-16 border-b border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-black/80 backdrop-blur-md"
     >
@@ -187,13 +184,11 @@ const copyText = async (value: string, target: 'cli' | 'code') => {
       </div>
     </header>
 
-    <!-- Hero with subtle atmospheric wash -->
     <main
       class="relative flex flex-1 items-center overflow-hidden border-b border-neutral-200 dark:border-neutral-800 bg-linear-to-b from-neutral-100/80 dark:from-neutral-900/60 to-transparent"
     >
       <div class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <!-- Left hero stack -->
           <div class="space-y-7">
             <span
               class="inline-flex items-center gap-2 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-black px-3.5 py-1 text-xs font-semibold tracking-wide text-black dark:text-white"
@@ -213,7 +208,6 @@ const copyText = async (value: string, target: 'cli' | 'code') => {
               </p>
             </div>
 
-            <!-- Interactive CTA row -->
             <div class="flex flex-wrap items-center gap-3">
               <button
                 type="button"
@@ -251,7 +245,6 @@ const copyText = async (value: string, target: 'cli' | 'code') => {
               </button>
             </div>
 
-            <!-- CLI scaffold bar -->
             <div
               class="flex max-w-xl items-center justify-between gap-3 rounded-md border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 px-3.5 py-2.5 font-mono text-xs text-neutral-800 dark:text-neutral-200"
             >
@@ -287,7 +280,6 @@ const copyText = async (value: string, target: 'cli' | 'code') => {
             </div>
           </div>
 
-          <!-- Right interactive tabbed code preview card -->
           <div
             id="preview"
             class="overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950"
@@ -351,7 +343,6 @@ const copyText = async (value: string, target: 'cli' | 'code') => {
       </div>
     </main>
 
-    <!-- Minimal footer -->
     <footer class="py-6">
       <div
         class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8"

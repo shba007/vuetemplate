@@ -8,15 +8,10 @@ declare global {
 }
 
 export interface UseGoogleAnalyticsOptions {
-  /** Google Analytics Measurement ID (e.g. 'G-XXXXXXXXXX') */
   measurementId?: string
-  /** Enable script injection during local development (default: false) */
   enableInDev?: boolean
 }
 
-/**
- * Loads and initializes Google Analytics (gtag.js) dynamically using VueUse useScriptTag.
- */
 export function useGoogleAnalytics(options: UseGoogleAnalyticsOptions = {}) {
   const measurementId =
     options.measurementId ?? (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined)
@@ -40,9 +35,7 @@ export function useGoogleAnalytics(options: UseGoogleAnalyticsOptions = {}) {
     shouldLoad && measurementId
       ? `https://www.googletagmanager.com/gtag/js?id=${measurementId}`
       : '',
-    () => {
-      // Callback after script loaded
-    },
+    () => {},
     {
       async: true,
       defer: true,

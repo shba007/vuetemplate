@@ -9,15 +9,12 @@ export interface NotificationPayload {
   tag?: string
 }
 
-/**
- * Manages Web Notifications using VueUse useWebNotification.
- */
 export function useAppNotification(initialOptions: UseWebNotificationOptions = {}) {
   const { isSupported, notification, show, close, onClick, onShow, onError, onClose } =
     useWebNotification({
       title: 'VueTemplate',
       body: 'Notification enabled successfully!',
-      icon: '/pwa/pwa-192x192.png',
+      icon: '/pwa/icon-192.png',
       dir: 'auto',
       lang: 'en',
       renotify: true,
@@ -44,7 +41,7 @@ export function useAppNotification(initialOptions: UseWebNotificationOptions = {
         if (payload) {
           return new Notification(payload.title ?? 'VueTemplate', {
             body: payload.body ?? 'Notification alert!',
-            icon: payload.icon ?? '/pwa/pwa-192x192.png',
+            icon: payload.icon ?? '/pwa/icon-192.png',
             dir: payload.dir ?? 'auto',
             lang: payload.lang ?? 'en',
             tag: payload.tag ?? 'vuetemplate-notification',
