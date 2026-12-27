@@ -1,2 +1,0 @@
-# False positive in base85-encoded binary asset during pre-commit diff scan
-:generic-api-key:1624

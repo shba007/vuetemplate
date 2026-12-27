@@ -373,13 +373,13 @@ docker stack deploy -c docker-compose.prod.yml vuetemplate
 - **Package Manager / Runtime**: [Bun](https://bun.sh/) `^1.2.9` (lockfile version `1.4.3`) or [Node.js](https://nodejs.org/) (`^22.18.0 || ^24.11.0 || >=26.0.0`).
 - **Rust Toolchain**: `rustc` / `cargo` `1.98.1+` with `edition = "2024"`.
 - **Android SDK & NDK** (for mobile builds): Android SDK Platform 36, NDK `29.0.13846066`, Java 17.
-- **Security Scanner** (optional): [Gitleaks](https://github.com/gitleaks/gitleaks) for local secret detection.
+- **Security Scanner** (optional): [Betterleaks](https://github.com/betterleaks/betterleaks) for local secret detection.
 
 ### Git Hooks
 
 The repository uses [Husky](https://typicode.github.io/husky/) with automated pre-commit and commit-msg hooks:
 
-- **`pre-commit`**: Scans the staged diff with Gitleaks when installed, then runs `vp staged` using the tasks configured in `vite.config.ts`.
+- **`pre-commit`**: Scans the staged diff with Betterleaks when installed, then runs `vp staged` using the tasks configured in `vite.config.ts`.
 - **`commit-msg`**: Validates commit messages with `@commitlint/cli` using Conventional Commits.
 
 ### Code Style & Formatting

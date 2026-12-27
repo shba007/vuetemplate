@@ -1,12 +1,17 @@
 #!/usr/bin/env sh
 set -e
 
-# Scan the staged diff when gitleaks is available.
-if command -v gitleaks >/dev/null 2>&1; then
-  git diff --cached --no-ext-diff --binary |
-    gitleaks stdin --no-banner --verbose
+# Scan the staged diff when betterleaks is available.
+if command -v betterleaks >/dev/null 2>&1; then
+  if [ -f .betterleaksignore ]; then
+    git diff --cached --no-ext-diff --binary |
+      betterleaks stdin --no-banner --git-diff --ignore-file .betterleaksignore
+  else
+    git diff --cached --no-ext-diff --binary |
+      betterleaks stdin --no-banner --git-diff
+  fi
 else
-  echo "⚠️ gitleaks not found; skipping secret scan"
+  echo "⚠️ betterleaks not found; skipping secret scan"
 fi
 
 # Run the staged tasks configured in vite.config.ts.
