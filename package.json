@@ -1,6 +1,6 @@
 {
   "name": "vuetemplate",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "private": true,
   "description": "Vue + Typescript + Tailwind + Tauri Template",
   "license": "MIT",

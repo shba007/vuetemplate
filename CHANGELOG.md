@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.0.11
+
+[compare changes](https://github.com/shba007/vuetemplate/compare/v0.0.10...v0.0.11)
+
+### 🚀 Enhancements
+
+- Add monochrome logo, synced icons, Nuxt-style UI, previews, and rules ([89ee837](https://github.com/shba007/vuetemplate/commit/89ee837))
+
+### 🏡 Chore
+
+- Update environment variable handling and add healthchecks in Docker Compose files ([8d26e17](https://github.com/shba007/vuetemplate/commit/8d26e17))
+- Migrate from gitleaks to betterleaks ([926b972](https://github.com/shba007/vuetemplate/commit/926b972))
+- Remove unnecessary comments, add CI tests, and update rules ([b47c30e](https://github.com/shba007/vuetemplate/commit/b47c30e))
+- Refine docker, nginx, analytics, tests, and docs ([032e0c6](https://github.com/shba007/vuetemplate/commit/032e0c6))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v0.0.10
 
 [compare changes](https://github.com/shba007/vuetemplate/compare/v0.0.9...v0.0.10)
